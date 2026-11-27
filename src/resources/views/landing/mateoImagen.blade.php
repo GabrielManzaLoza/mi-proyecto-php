@@ -1,0 +1,1 @@
+<img src="{{ asset('images/Gemini_Generated_Image_56rs9456rs9456rs.jpeg') }}" alt="Mateo Jay Simpson" />
