@@ -1,0 +1,218 @@
+/* ========== Variables ========== */
+:root {
+    --ink: #18181b;
+    --paper: #fdf8ef;
+    --card: #ffffff;
+    --coral: #ff5a36;
+    --sun: #ffc93c;
+    --mint: #7ee0b5;
+    --muted: #52525b;
+    --border: 2px solid var(--ink);
+}
+
+/* ========== Base ========== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.65;
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image: radial-gradient(rgba(24, 24, 27, 0.12) 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+
+h1, h2 {
+    font-family: ui-serif, Georgia, "Times New Roman", serif;
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0 0 0.5em;
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    font-size: clamp(2.4rem, 7vw, 4.5rem);
+    color: var(--ink);
+}
+
+h2 {
+    font-size: 1.5rem;
+    color: var(--ink);
+}
+
+p {
+    color: var(--muted);
+    margin: 0 0 1em;
+    font-size: 1.05rem;
+}
+
+a {
+    color: var(--coral);
+    font-weight: 600;
+}
+
+/* ========== Header ========== */
+header h1 {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 2.5rem;
+}
+
+/* Subrayado grueso de color bajo el título */
+header h1::after {
+    content: "";
+    display: block;
+    width: 90px;
+    height: 10px;
+    margin-top: 1rem;
+    background: var(--coral);
+    border: var(--border);
+    border-radius: 999px;
+}
+
+/* ========== Navegación ========== */
+nav {
+    background: var(--ink);
+    border-bottom: 4px solid var(--coral);
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1.75rem;
+    list-style: none;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    max-width: 1000px;
+}
+
+nav a {
+    position: relative;
+    display: inline-block;
+    padding: 1rem 0;
+    color: #f4f4f5;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    transition: color 0.2s;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0.55rem;
+    width: 100%;
+    height: 3px;
+    background: var(--sun);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+nav a:hover {
+    color: var(--sun);
+}
+
+nav a:hover::after {
+    transform: scaleX(1);
+}
+
+/* ========== Contenido ========== */
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0.5rem 1.5rem 4rem;
+}
+
+/* Si hay tarjetas, rejilla */
+main:has(.card) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    align-items: stretch;
+}
+
+/* ========== Tarjetas ========== */
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.75rem;
+    background: var(--card);
+    border: var(--border);
+    border-radius: 14px;
+    box-shadow: 6px 6px 0 var(--ink);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 var(--ink);
+}
+
+.card img {
+    width: 88px;
+    height: 88px;
+    object-fit: contain;
+    padding: 0.7rem;
+    margin-bottom: 1.1rem;
+    background: var(--sun);
+    border: var(--border);
+    border-radius: 12px;
+}
+
+.card:nth-child(3n + 2) img { background: var(--coral); }
+.card:nth-child(3n + 3) img { background: var(--mint); }
+
+.card h2 {
+    font-size: 1.4rem;
+}
+
+.card p {
+    margin: 0;
+    font-size: 0.98rem;
+}
+
+/* ========== Footer ========== */
+footer {
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+    background: var(--ink);
+    border-top: 4px solid var(--sun);
+}
+
+footer p {
+    margin: 0;
+    color: #a1a1aa;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 600px) {
+    nav ul {
+        gap: 0 1.25rem;
+    }
+
+    header h1 {
+        padding-top: 2.5rem;
+    }
+
+    .card {
+        box-shadow: 4px 4px 0 var(--ink);
+    }
+}
